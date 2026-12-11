@@ -1,4 +1,4 @@
-import { jwt } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 const isAuth = async (req, res, next) => {
   try {
     let { token } = req.cookies;
@@ -7,7 +7,7 @@ const isAuth = async (req, res, next) => {
         message: "user does not have the token",
       });
     }
-    const verifyToken = jwt.verify(token.process.env.JWT_SECRET); // yha se token verify karane ke bad user id mil jayega is methon ke through cause token=userid+jwtSecret se bana hai
+    const verifyToken = jwt.verify(token,process.env.JWT_SECRET); // yha se token verify karane ke bad user id mil jayega is methon ke through cause token=userid+jwtSecret se bana hai
 
     if (!verifyToken) {
       return res

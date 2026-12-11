@@ -7,11 +7,16 @@ import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../utils/firebase";
 import { ServerUrl } from "../App";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
+import { useNavigate } from "react-router-dom";
 
 const Auth = () => {
+  const dispatch = useDispatch(); //dispatch kiss kaam aata hai ??
+  const navigate = useNavigate();
   const handleGoogleAuth = async () => {
     try {
-      const response = await signInWithPopup(auth, provider);     // this is used to signin with the google consent popup
+      const response = await signInWithPopup(auth, provider); // this is used to signin with the google consent popup
 
       const user = response.user;
 
@@ -23,15 +28,16 @@ const Auth = () => {
         { name, email },
         { withCredentials: true },
       );
-
-      console.log(result.data);
+      dispatch(setUserData(result.data));
+      navigate("/");
     } catch (error) {
       console.log(error.response?.data || error.message);
+      dispatch(setUserData(null));
     }
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#f3f3f3] flex items-center justify-center px-6 py-20">
+    <div className="w-full flex items-center justify-center">
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
