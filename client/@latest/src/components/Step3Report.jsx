@@ -1,9 +1,5 @@
-import React from 'react'
-function Step3Report({report}){
-    return(
-        <div>
-
-        </div>
-    )
+import React from "react";
+function Step3Report({ report }) {
+  return <div></div>;
 }
-export default Step1SetUp
+export default Step3Report;

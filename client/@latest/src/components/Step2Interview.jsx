@@ -6,4 +6,4 @@ function Step2Interview({interviewData,onFinish}){
         </div>
     )
 }
-export default Step1SetUp
+export default Step2Interview

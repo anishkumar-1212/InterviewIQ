@@ -1,13 +1,15 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import Step1SetUp from "../components/Step1SetUp";
 import Step2Interview from "../components/Step2Interview";
 import Step3Report from "../components/Step3Report";
+
 function InterviewPage() {
   const [step, setStep] = useState(1);
   const [interviewData, setInterviewData] = useState(null);
+
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Step 1: Interview Setup */}
       {step === 1 && (
         <Step1SetUp
           onStart={(data) => {
@@ -16,25 +18,30 @@ function InterviewPage() {
           }}
         />
       )}
+
+      {/* Step 2: AI Interview */}
       {step === 2 && (
         <Step2Interview
           interviewData={interviewData}
           onFinish={(report) => {
             setInterviewData(report);
-            setStep(2);
+            setStep(3);
           }}
         />
       )}
+
+      {/* Step 3: Interview Report */}
       {step === 3 && (
         <Step3Report
           interviewData={interviewData}
-          onFinish={(report) => {
-            setInterviewData(report);
-            setStep(2);
+          onFinish={() => {
+            setInterviewData(null);
+            setStep(1);
           }}
         />
       )}
     </div>
   );
 }
-export default Step1SetUp;
+
+export default InterviewPage;
