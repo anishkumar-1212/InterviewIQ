@@ -1,4 +1,3 @@
-
 import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
@@ -14,12 +13,15 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://interview-iq-sable-three.vercel.app",
+  "https://interview-iq-rouge-theta.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://interview-iq-sable-three.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
