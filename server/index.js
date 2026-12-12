@@ -17,6 +17,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://interview-iq-sable-three.vercel.app",
 ];
+console.log("CORS_CONFIG_VERSION: production-fix-2");
+console.log("ALLOWED ORIGINS:", allowedOrigins);
 
 app.use(
   cors({
