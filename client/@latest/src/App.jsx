@@ -7,7 +7,7 @@ import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "./redux/userSlice";
 
-export const ServerUrl = "http://localhost:8080 || https://interviewiq-fuh6.onrender.com";
+export const ServerUrl = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function App() {
   const dispatch = useDispatch();
