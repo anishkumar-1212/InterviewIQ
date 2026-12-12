@@ -16,7 +16,6 @@ app.use(cookieParser());
 const allowedOrigins = [
   "http://localhost:5173",
   "https://interview-iq-sable-three.vercel.app",
-  "https://interview-iq-rouge-theta.vercel.app",
 ];
 
 app.use(
