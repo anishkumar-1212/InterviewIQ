@@ -9,7 +9,7 @@ export const askAi = async (message) => {
     const response = await axios.post(
       "https://openrouter.ai/api/v1/responses",
       {
-        model: "~openai/gpt-sol-latest",
+        model: "openai/gpt-4o-mini",
         input: message,
       },
       {
@@ -24,12 +24,19 @@ export const askAi = async (message) => {
       ?.flatMap((item) => item.content || [])
       .find((item) => item.type === "output_text")?.text;
 
+    if (!content) {
+      console.log("Unexpected AI response:", response.data);
+      throw new Error("AI returned no text response");
+    }
+
     return content;
   } catch (error) {
     console.log(
-      "Error is coming from fetching AI:",
+      "AI API Error:",
+      error.response?.status,
       error.response?.data || error.message,
     );
+
     throw error;
   }
 };
