@@ -97,6 +97,10 @@ function Step1SetUp({ onStart }) {
       setAnalysisDone(true);
     } catch (error) {
       console.log("Resume analysis error:", error);
+      console.log("Backend response:", error.response?.data);
+      console.log("Status:", error.response?.status);
+      console.log("Request URL:", error.config?.url);
+      console.log("Resume analysis error:", error);
 
       alert(error.response?.data?.message || "Unable to analyse resume");
     } finally {
