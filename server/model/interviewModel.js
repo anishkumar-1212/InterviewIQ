@@ -42,13 +42,33 @@ const interviewSchema = new mongoose.Schema(
     finalScore: { type: Number, default: 0 },
     status: {
       type: String,
-      enum: ["Incomplete", "completed"],
+      enum: ["Incompleted", "Completed"],
       default: "Incompleted",
     },
+
+    evaluation: {
+      scores: {
+        technicalAccuracy: Number,
+        relevance: Number,
+        clarity: Number,
+        depth: Number,
+        communication: Number,
+        practicalKnowledge: Number,
+      },
+      averageScore: Number,
+      strengths: [String],
+      improvements: [String],
+      idealAnswer: String,
+      verdict: {
+        type: String,
+        enum: ["Excellent", "Good", "Average", "Needs Improvement"],
+      },
+    },
   },
+
   { timestamps: true },
 );
 
-const Interview=mongoose.model("Interview", interviewSchema);  //model create krte hai aise uppar to schema bana hai
+const Interview = mongoose.model("Interview", interviewSchema); //model create krte hai aise uppar to schema bana hai
 
 export default Interview;

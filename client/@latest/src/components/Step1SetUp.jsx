@@ -9,17 +9,23 @@ import {
   FaFileUpload,
 } from "react-icons/fa";
 import { ServerUrl } from "../App";
+import { useDispatch, useSelector } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 function Step1SetUp({ onStart }) {
+  const { userData } = useSelector((store) => store.user);
+  const dispatch = useDispatch();
+
   const [role, setRole] = useState("");
   const [experience, setExperience] = useState("");
   const [mode, setMode] = useState("Technical");
+  const [loading, setLoading] = useState(false);
 
   const [resumeFile, setResumeFile] = useState(null);
   const [analysing, setAnalysing] = useState(false);
   const [analysisDone, setAnalysisDone] = useState(false);
 
-  const [project, setProject] = useState([]);
+  const [projects, setProjects] = useState([]);
   const [skills, setSkills] = useState([]);
   const [resumeText, setResumeText] = useState("");
 
@@ -54,7 +60,7 @@ function Step1SetUp({ onStart }) {
     setAnalysisDone(false);
     setRole("");
     setExperience("");
-    setProject([]);
+    setProjects([]);
     setSkills([]);
     setResumeText("");
   };
@@ -84,7 +90,7 @@ function Step1SetUp({ onStart }) {
 
       setRole(result.data.role || "");
       setExperience(result.data.experience || "");
-      setProject(result.data.project || []);
+      setProjects(result.data.projects || []);
       setSkills(result.data.skills || []);
       setResumeText(result.data.resumeText || "");
 
@@ -98,40 +104,59 @@ function Step1SetUp({ onStart }) {
     }
   };
 
-  {
-    analysisDone && (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-gray-50 boarder boarder-gray-200 rounded-xl p-5 space-y-4"
-      >
-        <h3 className="text-lg font-semibold text-gray-800">
-          Resume Analysis Result
-        </h3>
-        {project.length > 0 && (
-          <p className="">
-            projects:<p></p>
-          </p>
-        )}
-      </motion.div>
-    );
-  }
-
   // STEP 3: Start interview
-  const handleStart = () => {
+  const handleStart = async () => {
     if (!role.trim() || !experience.trim()) {
-      alert("Please enter your role and experience");
+      alert("Please enter your role and experience.");
       return;
     }
 
-    onStart?.({
-      role,
-      experience,
-      mode,
-      project,
-      skills,
-      resumeText,
-    });
+    try {
+      setLoading(true);
+
+      console.log({
+        role,
+        experience,
+        mode,
+        resumeText,
+        projects,
+        skills,
+      });
+
+      const result = await axios.post(
+        `${ServerUrl}/api/interview/generate-questions`,
+        {
+          role,
+          experience,
+          mode,
+          resumeText,
+          projects,
+          skills,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+
+      console.log(result.data);
+
+      if (userData) {
+        dispatch(
+          setUserData({
+            ...userData,
+            credits: result.data.creditsLeft,
+          }),
+        );
+      }
+
+      onStart(result.data);
+    } catch (error) {
+      console.log("Start interview error:", error);
+      console.log("Backend response:", error.response?.data);
+      console.log("Status code:", error.response?.status);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -268,12 +293,12 @@ function Step1SetUp({ onStart }) {
               )}
 
               {/* Projects Section */}
-              {project.length > 0 && (
+              {projects.length > 0 && (
                 <div className="mt-5">
                   <h3 className="text-gray-700 font-semibold mb-3">Projects</h3>
 
                   <ol className="list-decimal pl-6 space-y-2">
-                    {project.map((item, index) => (
+                    {projects.map((item, index) => (
                       <li key={index} className="text-gray-600">
                         {typeof item === "string" ? (
                           item
@@ -316,14 +341,18 @@ function Step1SetUp({ onStart }) {
             </div>
 
             {/* Start Interview */}
-            <button
+            <motion.button
               type="button"
               onClick={handleStart}
-              disabled={analysing}
+              disabled={
+                !role.trim() || !experience.trim() || loading || analysing
+              }
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.95 }}
               className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition duration-300 disabled:opacity-50"
             >
-              Start Interview
-            </button>
+              {loading ? "Starting..." : "Start Interview"}
+            </motion.button>
           </div>
         </div>
       </div>
