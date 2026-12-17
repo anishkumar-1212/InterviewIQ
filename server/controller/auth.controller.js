@@ -18,6 +18,8 @@ export const googleAuth = async (req, res) => {
       sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+    console.log("JWT generated:", !!token);
+    console.log("Cookie options configured");
 
     return res.status(200).json(user);
   } catch (error) {
