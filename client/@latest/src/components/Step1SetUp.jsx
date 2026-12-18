@@ -72,7 +72,7 @@ function Step1SetUp({ onStart }) {
       return;
     }
 
-    const formdata = new FormData();
+    const formdata = new FormData(); // form data kya se aaya ?
     formdata.append("resume", resumeFile);
 
     try {
@@ -139,6 +139,8 @@ function Step1SetUp({ onStart }) {
       );
 
       console.log(result.data);
+      console.log("First question:", result.data.questions[0]);
+      console.log("Question text:", result.data.questions[0]?.question);
 
       if (userData) {
         dispatch(

@@ -163,11 +163,11 @@ export const generateQuestions = async (req, res) => {
 
     // Prepare user prompt
     const userPrompt = `Role: ${role.trim()}
-Experience: ${experience.trim()}
-Interview Mode: ${mode.trim()}
-Projects: ${projectText}
-Skills: ${skillText}
-Resume: ${safeResume}`;
+    Experience: ${experience.trim()}
+    Interview Mode: ${mode.trim()}
+    Projects: ${projectText}
+    Skills: ${skillText}
+    Resume: ${safeResume}`;
 
     if (!userPrompt.trim()) {
       return res.status(400).json({
@@ -202,6 +202,7 @@ Questions 4 to 5 -> hard
 Make questions based on the candidate's role, experience, interview mode, projects, skills, and resume details.`,
       },
       {
+        // ye hmlog kya diye hai
         role: "user",
         content: userPrompt,
       },
@@ -248,6 +249,11 @@ Make questions based on the candidate's role, experience, interview mode, projec
         timeLimit: [60, 60, 90, 90, 120][index],
       })),
     });
+
+    console.log(
+      "Saved questions:",
+      JSON.stringify(interview.questions, null, 2),
+    );
 
     return res.status(200).json({
       success: true,
