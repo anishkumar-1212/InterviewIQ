@@ -21,10 +21,12 @@ export const analyzeResume = async (req, res) => {
 
     // Get file path
     filepath = req.file.path;
+    console.log("MULTER FILE:", req.file);
+    console.log("FILEPATH USED:", filepath);
 
     // Read PDF file
     const fileBuffer = await fs.promises.readFile(filepath);
-    const uint8Array = new Uint8Array(fileBuffer);
+    const uint8Array = new Uint8Array(fileBuffer); //Binary formate me torna..
 
     // Load PDF
     const pdf = await pdfjsLib.getDocument({
