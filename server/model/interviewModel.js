@@ -1,18 +1,31 @@
 import mongoose from "mongoose";
 
-const questionsSchema = new mongoose.Schema({
-  questions: String,
-  difficulty: String,
+const questionSchema = new mongoose.Schema({
+  question: {
+    type: String,
+    required: true,
+  },
+  difficulty: {
+    type: String,
+    enum: ["easy", "medium", "hard"],
+  },
   timeLimit: Number,
-  answer: String,
-  feedback: String,
   score: {
     type: Number,
     default: 0,
   },
-  confidence: { type: Number, default: 0 },
-  communication: { type: Number, default: 0 },
-  correctness: { type: Number, default: 0 },
+  confidence: {
+    type: Number,
+    default: 0,
+  },
+  communication: {
+    type: Number,
+    default: 0,
+  },
+  correctness: {
+    type: Number,
+    default: 0,
+  },
 });
 
 const interviewSchema = new mongoose.Schema(
@@ -38,7 +51,7 @@ const interviewSchema = new mongoose.Schema(
     resumeText: {
       type: String,
     },
-    questions: [questionsSchema],
+    questions: [questionSchema],
     finalScore: { type: Number, default: 0 },
     status: {
       type: String,
