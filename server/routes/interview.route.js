@@ -9,13 +9,12 @@ import {
 } from "../controller/interviewController.js";
 
 const interviewRouter = express.Router();
+
 interviewRouter.post("/resume", isAuth, upload.single("resume"), analyzeResume);
-interviewRouter.post(
-  "/generate-questions",
-  isAuth,
-  upload.single("resume"),
-  generateQuestions,
-);
+
+interviewRouter.post("/generate-questions", isAuth, generateQuestions);
+
 interviewRouter.post("/submit-answer", isAuth, submitAnswer);
 interviewRouter.post("/finish", isAuth, finishInterview);
+
 export default interviewRouter;
